@@ -453,6 +453,48 @@ Deci îi dăm mai mult context. Dar cât e prea mult? Ceea ce ne duce frumos la 
 -->
 
 ---
+
+## Think WhatsApp — but nobody's reading the old messages
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 0.5rem">
+  <div>
+    <h3>What it feels like</h3>
+    <p>You open a chat. You send a message. It replies. You reply. It remembers.</p>
+    <p style="margin-top: 0.75rem">Just like a WhatsApp thread — the other side is "there," holding the conversation in their head.</p>
+  </div>
+  <div v-click>
+    <h3>What actually happens</h3>
+    <p>The LLM is <strong>stateless.</strong> Nothing is "there" between messages.</p>
+    <p style="margin-top: 0.75rem">Every time you hit send, your client packages up <strong>the entire chat so far</strong> and ships it as one big prompt.</p>
+    <div class="card" style="margin-top: 1rem; border-color: #f5a62355">
+      <p style="margin: 0; font-family: 'Fira Code'; font-size: 0.85rem; line-height: 1.8">
+        <span style="color: #666">msg 1 + msg 2 + msg 3 + ...</span><br>
+        <span style="color: #fff">+ your new message</span><br>
+        <span style="color: var(--color-accent)">→ sent as a single prompt</span>
+      </p>
+    </div>
+  </div>
+</div>
+
+<v-click>
+  <div class="rule" style="margin-top: 1.25rem">
+    There's no "memory." There's just the transcript, re-sent every single turn.
+  </div>
+</v-click>
+
+<!--
+Înainte să vorbim despre context — o piesă mecanică pe care mulți nu o știu.
+
+Oamenii tratează chat-ul cu un LLM ca pe un thread de WhatsApp. Scrii, răspunde, răspunzi, își amintește. De parcă de cealaltă parte ar fi cineva care "ține" conversația în cap.
+
+Realitatea: LLM-ul e stateless. Între mesaje nu există nimic. De fiecare dată când apeși send, clientul împachetează tot chat-ul de până atunci și îl trimite ca un singur prompt mare.
+
+Deci nu e "memorie" — e transcript, re-trimis la fiecare tură.
+
+Asta face ca absolut tot ce urmează — context, tokeni, cost — să aibă sens. Când chat-ul crește, prompt-ul crește cu el. Tot ce-ai scris acum 15 mesaje încă e citit la fiecare răspuns. Și plătit la fiecare răspuns.
+-->
+
+---
 layout: center
 class: text-center logo-bg
 ---
