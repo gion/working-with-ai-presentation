@@ -159,6 +159,14 @@ class: text-center
   A few mental shifts that actually changed how I work
 </p>
 
+<!--
+Salut! Tema de azi e "Working With AI" — dar nu despre cele mai noi trend-uri, tool-uri... internetul e plin de ele.
+
+In fiecare zi apare un nou tweet, un nou anunt de la vreo companie de AI, sau vre-un nou youtuber care iti propavaduieste "calea corecta"  in ale AI-ului.
+
+Ideea e simplă: tool-urile se schimbă săptămânal. Modul în care gândești despre LLM-uri rămâne relevant. Asta vreau să vă las azi: câteva shift-uri mentale care chiar mi-au schimbat mie modul de lucru.
+-->
+
 ---
 
 ## Who am I
@@ -166,10 +174,9 @@ class: text-center
 <h1 style="margin-top: 1rem">Bogdan Gradinariu</h1>
 
 <div style="margin-top: 2rem; font-size: 1.6rem; line-height: 2.2">
-  <div v-click><s style="color: #666">ai expert</s></div>
-  <div v-click><s style="color: #666">vibe engineer</s></div>
-  <div v-click><s style="color: #666">prompt engineer</s></div>
-  <div v-click><s style="color: #666">AI whisperer</s></div>
+  <div v-click><s style="color: #666">Ai expert</s></div>
+  <div v-click><s style="color: #666">Vibe engineer</s></div>
+  <div v-click><s style="color: #666">+20 bilion tokens used</s></div>
   <div v-click style="color: #fff; font-weight: 600">software engineer</div>
 </div>
 
@@ -178,15 +185,19 @@ class: text-center
 </div>
 
 <!--
-Quick intro — I'm not going to call myself an AI expert. Honestly, there's no real way to measure AI expertise right now, the field moves too fast.
+Eu sunt Bogdan.
+ 
+Nu sunt expert,  guru si nici nu inventez metrici noi ca sa ma pozitionez eu mai sus decat voi.
+- da... 20 milioane de tokenuri... 🤦‍♂️ -
 
-I'm a developer. I've been using AI seriously for about 2 years, and by now it's integrated into almost everything I do.
+Nu o să mă numesc "AI expert" — sincer, nu cred că există o metodă reală să măsori expertiza în AI acum. Lucrurile se mișcă prea repede. 
 
-The goal today isn't to show you tools — tools change every week. It's to share a few mental models that stay relevant, and maybe shift how you think about working with these things.
+Sunt developer. Folosesc AI serios de vreo 2 ani — la momentul ăsta e integrat în aproape tot ce fac.
 
-Short version: I learned something, I want to share it, let's talk about it.
+Nu vreau să vă arăt tool-uri. Ele se schimbă de la o zi la alta. Vreau să împărtășesc câteva modele mentale care rămân relevante, care pe mine m-au ajutat cum sa abordez llm-urile.
+
+Pe scurt: am învățat ceva, vreau să împărtășesc, hai să vorbim.
 -->
-
 
 ---
 
@@ -219,6 +230,19 @@ Short version: I learned something, I want to share it, let's talk about it.
   </div>
 </div>
 
+<!--
+Rapid peste ce o să parcurgem:
+
+- Ce sunt LLM-urile de fapt — spoiler, nu sunt un calculator
+- Context și memorie — problema angajatului nou
+- Problema cărții de 100 de pagini — de ce se "diluează" chat-urile lungi
+- Token-uri și eficiență — mai puțin zgomot, mai mult semnal
+- The interview approach — nu executa, întâi explorează
+- Artefact strategy — chat-ul e de aruncat, artefact-ul rămâne
+
+La final o să aveți 3 lucruri concrete pe care le puteți aplica de mâine.
+-->
+
 ---
 layout: center
 class: text-center
@@ -226,6 +250,12 @@ class: text-center
 
 <h2>Part 1</h2>
 <h1>What is an LLM, actually?</h1>
+
+<!--
+Începem cu cea mai importantă piesă: ce e de fapt un LLM.
+
+Dacă plecați doar cu asta azi — e deja destul.
+-->
 
 ---
 
@@ -254,6 +284,16 @@ class: text-center
     </div>
   </div>
 </div>
+
+<!--
+Majoritatea oamenilor tratează LLM-ul ca pe un calculator cu limbaj. Pui întrebare, primești răspuns corect.
+
+Realitatea: e un autocomplete foarte sofisticat. Prezice cel mai probabil următorul token pe baza a tot ce a văzut în antrenament.
+
+De ce contează? Pentru că e non-determinist. Aceeași întrebare, 10 session-uri diferite — poți primi 10 răspunsuri diferite.
+
+Exemplul clasic: "câte R-uri sunt în strawberry?" Uneori îți zice 2, uneori 3. Nu numără — prezice. Țineți minte ideea asta pentru tot restul prezentării.
+-->
 
 ---
 
@@ -284,6 +324,18 @@ class: text-center
   </div>
 </div>
 
+<!--
+Pentru că funcționează pe probabilități, LLM-ul trage spre media datelor de antrenament.
+
+Exemplu: îi ceri un thread-safe queue. O să-ți scrie cu std::mutex și memory management manual — pentru că 90% din Stack Overflow așa arată.
+
+Dar în codebase-ul vostru aveți un lock-free ring buffer cu un allocator custom. Soluția lui nu e greșită — e generică. Iar generic, în contextul vostru specific, înseamnă greșit.
+
+Concluzia: nu există one-shot pe ceva complex. Cu cât prompt-ul e mai simplu, cu atât răspunsul e mai precis. Cu cât adaugi complexitate, cu atât cresc modurile în care poate da greș.
+
+Și atenție — la al 10-lea mesaj în chat, prompt-ul real e suma tuturor mesajelor anterioare. Ceea ce ne duce frumos la următoarea idee...
+-->
+
 ---
 
 ## Even Google knows 2+2=5
@@ -295,6 +347,14 @@ class: text-center
   </div>
 </div>
 
+<!--
+Screenshot clasic. Google autocomplete "zice" că 2+2=5 — pentru că asta apare frecvent în text online. Glume, referințe la Radiohead, greșeli.
+
+Nu e că Google sau un LLM nu "știe" matematică. Prezice ce urmează pe baza a ce a văzut. Iar oamenii au scris 2+2=5 de foarte multe ori, din multe motive.
+
+Morala: datele de antrenament sunt oameni. Glumele lor, greșelile lor, referințele culturale — toate sunt acolo.
+-->
+
 ---
 layout: center
 class: text-center
@@ -302,6 +362,10 @@ class: text-center
 
 <h2>Part 2</h2>
 <h1>Context & Memory</h1>
+
+<!--
+Am stabilit ce e un LLM. Acum: cum "ține minte" lucrurile. Spoiler — nu prea.
+-->
 
 ---
 
@@ -336,6 +400,16 @@ class: text-center
   </div>
 </div>
 
+<!--
+Fiecare chat nou e ca și cum ai face onboarding unui coleg junior. De la zero. De fiecare dată.
+
+Nu știe de conversația de ieri. Nu știe codebase-ul vostru. Nu știe ce ați decis săptămâna trecută.
+
+Și plătești onboarding-ul ăsta de fiecare dată când deschizi un chat nou. Nu cu bani — cu context lipsă și cu răspunsuri mai slabe.
+
+Regula: dă-i context din start. Nu presupune că își amintește ceva. Pentru că nu își amintește.
+-->
+
 ---
 
 ## One topic = one chat
@@ -365,6 +439,18 @@ class: text-center
   </div>
 </div>
 
+<!--
+Scenariu: planificați o vacanță la Roma. Stabiliți datele, hotelurile, highlight-urile... 20 de mesaje mai târziu îi ziceți "de fapt, dacă merg la Paris?"
+
+Funcționează. Dar tot context-ul legat de Roma e încă citit la fiecare răspuns. Răspunsurile devin mai puțin precise.
+
+Ce ar fi corect: chat nou, doar cu context-ul pentru Paris. Mai ascuțit, mai rapid, mai ieftin.
+
+Regula: un subiect = un chat. Schimbi subiectul? Fereastră nouă.
+
+Ăsta e primul lucru pe care vreau să-l încercați de mâine. Când vă prindeți că ați schimbat subiectul în același chat — stop, deschideți unul nou.
+-->
+
 ---
 layout: center
 class: text-center
@@ -372,6 +458,10 @@ class: text-center
 
 <h2>Part 3</h2>
 <h1>The 100-page book problem</h1>
+
+<!--
+Am văzut că chat-urile "uită" când le închizi. Dar există și o a doua problemă, mai subtilă — ce se întâmplă când un chat devine prea lung.
+-->
 
 ---
 
@@ -411,6 +501,18 @@ class: text-center
   </div>
 </div>
 
+<!--
+Analogie: ești consultant, revizuiești un contract. Dar poți ține în cap doar 90 de pagini simultan.
+
+Dacă contractul are 100 de pagini — când ajungi la final, ai uitat clauzele de la început.
+
+Acum imaginează-ți că cineva îți tot bagă pagini noi în timp ce citești. Asta se întâmplă când ții același chat deschis zile întregi.
+
+Tehnic: nu uită literalmente. Dar atenția se diluează. Cu cât pui mai mult în context, cu atât "vede" mai slab fiecare piesă individuală.
+
+Regula: high signal, low noise. Dă-i exact ce-i trebuie, nimic în plus.
+-->
+
 ---
 
 ## So what do you do?
@@ -437,6 +539,16 @@ class: text-center
   This is the artefact strategy. We'll come back to it.
 </div>
 
+<!--
+Răspunsul, în trei pași:
+
+Unu — scrii lucrurile importante într-un fișier structurat. Distilezi conversația.
+Doi — închizi chat-ul. Chat-ul e de aruncat. Fișierul e ce rămâne.
+Trei — session nou, îi dai fișierul, continui de acolo.
+
+Asta e artefact strategy. Revenim la ea în detaliu mai târziu.
+-->
+
 ---
 layout: center
 class: text-center
@@ -444,6 +556,10 @@ class: text-center
 
 <h2>Part 4</h2>
 <h1>Tokens & Efficiency</h1>
+
+<!--
+Partea asta e mai tehnică — cum funcționează costul și de ce "mai puțin" înseamnă de multe ori "mai bine".
+-->
 
 ---
 
@@ -475,6 +591,16 @@ class: text-center
   </div>
 </div>
 
+<!--
+Token-urile sunt unitatea de cost și de capacitate. Aproximativ 1 token ≈ 1 cuvânt. Se aplică la tot — text, web search, parsare de documente, generare de imagini.
+
+Anti-pattern: "Citește spec-ul ăsta de 200 de pagini de la supplier și zi-mi dacă e ok." Scump, lent, răspuns vag.
+
+Pattern: "Folosind tool-ul de search, găsește secțiunea de tolerances. Listează ce intră în conflict cu standardul nostru și marchează red flag-urile." Precis, ieftin, răspuns acționabil.
+
+Ideea: dă-i harta, lasă-l să citească ce-i trebuie. Nu-l pune să înghită tot.
+-->
+
 ---
 layout: center
 class: text-center
@@ -482,6 +608,10 @@ class: text-center
 
 <h2>Part 5</h2>
 <h1>The Interview Approach</h1>
+
+<!--
+Următorul shift — poate cel mai important pentru task-uri complexe.
+-->
 
 ---
 
@@ -516,6 +646,20 @@ class: text-center
   For your next complex task: "Before we begin, ask me everything you need to know."
 </div>
 
+<!--
+Scenariu: "Fă-mi un data pipeline pentru CAN bus logs."
+
+Fără context: face presupuneri, construiește ceva generic, refaceți jumătate la mijloc.
+
+Cu interview approach: "Am nevoie de un data pipeline pentru CAN bus logs. Înainte să începem, întreabă-mă tot ce-ți trebuie să știi."
+
+Și atunci vine cu întrebări: ce format au log-urile? Cine e consumatorul downstream? Real-time sau batch?
+
+Lista aia de întrebări e exact ce ar întreba un coleg bun în prima zi de muncă. Iar răspunsurile voastre devin specificația.
+
+Al doilea lucru de încercat mâine: pentru următorul task complex — "înainte să începem, întreabă-mă tot ce-ți trebuie."
+-->
+
 ---
 layout: center
 class: text-center
@@ -523,6 +667,10 @@ class: text-center
 
 <h2>Part 6</h2>
 <h1>Artefact Strategy</h1>
+
+<!--
+Acum punem totul cap la cap. Cum transformi o conversație bună într-un asset pe care-l păstrezi.
+-->
 
 ---
 
@@ -542,6 +690,16 @@ class: text-center
     <p style="margin-top: 0.75rem">Can be an implementation plan, a decision log, a project summary — whatever that session produced.</p>
   </div>
 </div>
+
+<!--
+Problema: fiecare conversație utilă se termină. Context-ul dispare. Session-ul următor începe de la zero.
+
+Soluția: distilează părțile importante într-un fișier pe care-l poți da oricărui session viitor.
+
+De obicei un fișier markdown. Ușor de citit și scris — pentru oameni și pentru LLM-uri. Compact.
+
+Poate fi un implementation plan, un decision log, un project summary — orice a produs session-ul ăla util.
+-->
 
 ---
 
@@ -579,6 +737,19 @@ class: text-center
   At the end of your next useful chat: "Summarise everything we decided into a structured markdown file."
 </div>
 
+<!--
+Loop-ul concret, în 4 pași:
+
+Unu — chat-ul produce ceva util.
+Doi — îi ceri să sumarizeze totul într-un markdown structurat.
+Trei — rafinezi fișierul și închizi chat-ul.
+Patru — session nou, începi cu fișierul ca context.
+
+Repeți. De fiecare dată fișierul devine mai bun.
+
+Al treilea lucru de încercat mâine: la sfârșitul unui chat util — "sumarizează tot ce am decis într-un fișier markdown structurat."
+-->
+
 ---
 layout: center
 class: text-center
@@ -586,6 +757,10 @@ class: text-center
 
 <h2>Part 7</h2>
 <h1>Shift to Planning</h1>
+
+<!--
+Shift-ul final — de ce planificarea bate execuția rapidă.
+-->
 
 ---
 
@@ -615,6 +790,14 @@ class: text-center
 <div v-click class="rule" style="margin-top: 1.25rem">
   Changing requirements mid-build is like changing the blueprint while the walls are up.
 </div>
+
+<!--
+Fără plan: prompt vag → arhitectură halucinată → refaci la mijloc → haos.
+
+Cu plan: interview approach → se creează un artefact → rafinat peste mai multe session-uri → execuți cu încredere.
+
+Analogie: să schimbi requirements-urile în timpul build-ului e ca și cum ai schimba planul casei după ce sunt deja zidurile ridicate. Se poate — dar te costă.
+-->
 
 ---
 
@@ -646,6 +829,17 @@ class: text-center
   </div>
 </div>
 
+<!--
+Toate piesele se leagă:
+
+Interview approach — extragi ce știi și ce nu știi.
+Apoi artefact — implementation plan, decision log.
+Rafinezi peste mai multe session-uri fresh — fiecare mai ascuțit decât precedentul.
+Și abia apoi execuți — cu requirements-urile locked, fără surprize.
+
+Ăsta e flow-ul. Nu e rocket science. Dar disciplina de a-l urma face toată diferența.
+-->
+
 ---
 layout: center
 class: text-center
@@ -653,6 +847,10 @@ class: text-center
 
 <h2>Quick recap</h2>
 <h1>Do this tomorrow</h1>
+
+<!--
+Recap rapid. Trei lucruri pe care să le încercați de mâine.
+-->
 
 ---
 
@@ -682,6 +880,16 @@ class: text-center
   </div>
 </div>
 
+<!--
+Unu — un subiect = un chat. Când schimbi subiectul, fereastră nouă. Context-ul pe care nu-l folosești te costă în precizie.
+
+Doi — task-urile complexe le începi cu interview prompt-ul — "înainte să începem, întreabă-mă tot ce-ți trebuie."
+
+Trei — chat-urile utile le închei cu un artefact — "sumarizează tot ce am decis într-un fișier markdown structurat."
+
+Atât. Trei reguli simple. Impact mare.
+-->
+
 ---
 layout: center
 class: text-center
@@ -697,3 +905,11 @@ class: text-center
   Tools will keep changing. These fundamentals won't.<br>
   Questions?
 </p>
+
+<!--
+Astea sunt fundamentele. Mai sunt multe lucruri de discutat, dar fără astea restul n-are sens.
+
+Tool-urile se vor schimba. Fundamentele astea nu.
+
+Întrebări?
+-->
