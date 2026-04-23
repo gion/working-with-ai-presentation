@@ -11,6 +11,8 @@ fonts:
   sans: Inter
   mono: Fira Code
 css: unocss
+layout: center
+class: text-center logo-bg
 ---
 
 <style>
@@ -190,17 +192,6 @@ css: unocss
     color: #5ab05a;
   }
 </style>
-
----
-layout: center
-class: text-center logo-bg
----
-
-<!-- <div style="margin-bottom: 1rem">
-  <span class="tag">developer</span>
-  <span class="tag" style="margin-left: 0.5rem">2 years with AI</span>
-  <span class="tag" style="margin-left: 0.5rem">just like you</span>
-</div> -->
 
 # Working With AI
 
