@@ -176,7 +176,7 @@ Ideea e simplă: tool-urile se schimbă săptămânal. Modul în care gândești
 <div style="margin-top: 2rem; font-size: 1.6rem; line-height: 2.2">
   <div v-click><s style="color: #666">Ai expert</s></div>
   <div v-click><s style="color: #666">Vibe engineer</s></div>
-  <div v-click><s style="color: #666">+20 bilion tokens used</s></div>
+  <div v-click><s style="color: #666">+20 billion tokens used</s></div>
   <div v-click style="color: #fff; font-weight: 600">software engineer</div>
 </div>
 
@@ -188,7 +188,7 @@ Ideea e simplă: tool-urile se schimbă săptămânal. Modul în care gândești
 Eu sunt Bogdan.
  
 Nu sunt expert,  guru si nici nu inventez metrici noi ca sa ma pozitionez eu mai sus decat voi.
-- da... 20 milioane de tokenuri... 🤦‍♂️ -
+- da... 20 miliarde de tokenuri... 🤦‍♂️ -
 
 Nu o să mă numesc "AI expert" — sincer, nu cred că există o metodă reală să măsori expertiza în AI acum. Lucrurile se mișcă prea repede. 
 
@@ -210,37 +210,31 @@ Pe scurt: am învățat ceva, vreau să împărtășesc, hai să vorbim.
   </div>
   <div v-click class="card" style="display: flex; gap: 1rem; align-items: flex-start">
     <span style="font-size: 1.5rem">🧠</span>
-    <div><strong>Context & memory</strong><br><span class="muted">the new hire problem</span></div>
-  </div>
-  <div v-click class="card" style="display: flex; gap: 1rem; align-items: flex-start">
-    <span style="font-size: 1.5rem">📖</span>
-    <div><strong>The 100-page book problem</strong><br><span class="muted">why sessions go stale</span></div>
+    <div><strong>Context is everything</strong><br><span class="muted">memory, attention, one topic per chat</span></div>
   </div>
   <div v-click class="card" style="display: flex; gap: 1rem; align-items: flex-start">
     <span style="font-size: 1.5rem">🪙</span>
     <div><strong>Tokens & efficiency</strong><br><span class="muted">less noise, better signal</span></div>
   </div>
   <div v-click class="card" style="display: flex; gap: 1rem; align-items: flex-start">
-    <span style="font-size: 1.5rem">🎤</span>
-    <div><strong>The interview approach</strong><br><span class="muted">don't execute, explore first</span></div>
+    <span style="font-size: 1.5rem">🔁</span>
+    <div><strong>The workflow</strong><br><span class="muted">interview → artefact → fresh</span></div>
   </div>
-  <div v-click class="card" style="display: flex; gap: 1rem; align-items: flex-start">
-    <span style="font-size: 1.5rem">📄</span>
-    <div><strong>Artefact strategy</strong><br><span class="muted">the chat is throwaway</span></div>
-  </div>
+</div>
+
+<div v-click style="margin-top: 1.5rem; text-align: center; color: #666; font-size: 0.95rem">
+  Then a short live demo + 3 things to try tomorrow.
 </div>
 
 <!--
 Rapid peste ce o să parcurgem:
 
-- Ce sunt LLM-urile de fapt — spoiler, nu sunt un calculator
-- Context și memorie — problema angajatului nou
-- Problema cărții de 100 de pagini — de ce se "diluează" chat-urile lungi
+- Ce sunt LLM-urile de fapt — nu sunt un calculator
+- Context-ul e totul — cum "ține minte" și cum se "diluează"
 - Token-uri și eficiență — mai puțin zgomot, mai mult semnal
-- The interview approach — nu executa, întâi explorează
-- Artefact strategy — chat-ul e de aruncat, artefact-ul rămâne
+- Workflow — interview, artefact, session fresh
 
-La final o să aveți 3 lucruri concrete pe care le puteți aplica de mâine.
+La final un demo scurt și 3 lucruri concrete pe care le puteți aplica de mâine.
 -->
 
 ---
@@ -259,17 +253,38 @@ Dacă plecați doar cu asta azi — e deja destul.
 
 ---
 
+## 2+2=?
+
+<div style="display: flex; justify-content: center; margin-top: 0.5rem" v-click>
+  <div style="max-width: 600px; text-align: center">
+    <img src="/google-autocomplete.png" style="border-radius: 12px; width: 100%; box-shadow: 0 0 40px #0006" />
+    <p class="muted" style="margin-top: 1rem">Pattern matching on human data — including human jokes, errors, and Radiohead albums</p>
+  </div>
+</div>
+
+<!--
+Screenshot clasic. Google autocomplete "zice" că 2+2=5 — pentru că asta apare frecvent în text online. Glume, referințe la Radiohead, greșeli.
+
+Nu e că Google sau un LLM nu "știe" matematică. Prezice ce urmează pe baza a ce a văzut. Iar oamenii au scris 2+2=5 de foarte multe ori, din multe motive.
+
+Morala: datele de antrenament sunt oameni. Glumele lor, greșelile lor, referințele culturale — toate sunt acolo.
+-->
+
+---
+
 ## LLMs — pattern matching, not truth
 
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 0.5rem">
+<div>
   <div>
     <h3>What people think</h3>
     <p>A calculator with language skills.<br>Ask it something → get the right answer.</p>
 
-    <div v-click class="card" style="margin-top: 1rem">
-      <p style="margin: 0"><strong>What it actually is:</strong><br>
-      A very sophisticated autocomplete. It predicts the most statistically likely next token based on everything it was trained on.</p>
-    </div>
+  </div>
+  <div v-click class="card" style="margin-top: 1rem">
+    <p style="margin: 0"><strong>What it actually is:</strong><br>
+    A very sophisticated autocomplete. It predicts the most statistically likely next token based on everything it was trained on.</p>
+  </div>
   </div>
   <div v-click>
     <h3>Why this matters</h3>
@@ -303,56 +318,43 @@ Exemplul clasic: "câte R-uri sunt în strawberry?" Uneori îți zice 2, uneori 
   <div>
     <h3>The drift problem</h3>
     <p>Without guidance, it drifts toward its training data's average.</p>
-    <div v-click class="card" style="margin-top: 1rem; border-color: #f5a62355">
-      <p style="margin: 0; font-size: 0.9rem">Ask it to write a thread-safe queue →</p>
-      <p style="margin: 0.5rem 0 0; color: #aaa; font-size: 0.9rem">It reaches for <code>std::mutex</code> with manual memory management.</p>
-      <p style="margin: 0.5rem 0 0; color: #666; font-size: 0.85rem">Because that's what 90% of Stack Overflow looks like.</p>
-    </div>
-    <div v-click class="card" style="margin-top: 0.75rem">
-      <p style="margin: 0; font-size: 0.9rem">Your codebase uses a lock-free ring buffer with a custom allocator.</p>
-      <p style="margin: 0.5rem 0 0; color: var(--color-accent); font-size: 0.9rem">It's not wrong. It's just generic.</p>
-    </div>
+    <v-click>
+      <div class="card" style="margin-top: 1rem; border-color: #f5a62355">
+        <p style="margin: 0; font-size: 0.9rem">Ask it to add rate limiting to your API →</p>
+        <p style="margin: 0.5rem 0 0; color: #aaa; font-size: 0.9rem">It reaches for a token bucket + Redis middleware.</p>
+        <p style="margin: 0.5rem 0 0; color: #666; font-size: 0.85rem">Because that's what 90% of tutorials show.</p>
+      </div>
+    </v-click>
+    <v-click>
+      <div class="card" style="margin-top: 0.75rem">
+        <p style="margin: 0; font-size: 0.9rem">Your service runs on a single node — no Redis. You need per-user fairness on internal gRPC calls, where HTTP middleware doesn't apply.</p>
+        <p style="margin: 0.5rem 0 0; color: var(--color-accent); font-size: 0.9rem">It's not wrong. It's just generic.</p>
+      </div>
+    </v-click>
   </div>
-  <div v-click>
-    <h3>The key takeaway</h3>
-    <div class="rule">
-      No one-shot strategy on anything complex.
+  <v-click>
+    <div>
+      <h3>The key takeaway</h3>
+      <div class="rule">
+        No one-shot strategy on anything complex.
+      </div>
+      <p style="margin-top: 1rem">The simpler the prompt, the more accurate the answer.</p>
+      <p style="margin-top: 0.75rem">More complexity → more ways to get it wrong.</p>
+      <p style="margin-top: 0.75rem; color: #666; font-size: 0.9rem">And your 10th message in a chat? The actual prompt is the sum of all previous messages. Which leads us to...</p>
     </div>
-    <p style="margin-top: 1rem">The simpler the prompt, the more accurate the answer.</p>
-    <p style="margin-top: 0.75rem">More complexity → more ways to get it wrong.</p>
-    <p style="margin-top: 0.75rem; color: #666; font-size: 0.9rem">And your 10th message in a chat? The actual prompt is the sum of all previous messages. Which leads us to...</p>
-  </div>
+  </v-click>
 </div>
 
 <!--
 Pentru că funcționează pe probabilități, LLM-ul trage spre media datelor de antrenament.
 
-Exemplu: îi ceri un thread-safe queue. O să-ți scrie cu std::mutex și memory management manual — pentru că 90% din Stack Overflow așa arată.
+Exemplu: îi ceri să pui rate limiting pe un API. O să-ți vină cu token bucket + Redis — pentru că asta apare în 90% din tutoriale.
 
-Dar în codebase-ul vostru aveți un lock-free ring buffer cu un allocator custom. Soluția lui nu e greșită — e generică. Iar generic, în contextul vostru specific, înseamnă greșit.
+Dar serviciul vostru rulează pe un singur nod, fără Redis. Și aveți nevoie de fairness per-user pe apeluri gRPC interne, unde middleware-ul HTTP nici nu se aplică. Soluția lui nu e greșită — e generică. Iar generic, în context-ul vostru specific, înseamnă greșit.
 
 Concluzia: nu există one-shot pe ceva complex. Cu cât prompt-ul e mai simplu, cu atât răspunsul e mai precis. Cu cât adaugi complexitate, cu atât cresc modurile în care poate da greș.
 
 Și atenție — la al 10-lea mesaj în chat, prompt-ul real e suma tuturor mesajelor anterioare. Ceea ce ne duce frumos la următoarea idee...
--->
-
----
-
-## Even Google knows 2+2=5
-
-<div style="display: flex; justify-content: center; margin-top: 0.5rem">
-  <div style="max-width: 600px; text-align: center">
-    <img src="/google-autocomplete.png" style="border-radius: 12px; width: 100%; box-shadow: 0 0 40px #0006" />
-    <p class="muted" style="margin-top: 1rem">Pattern matching on human data — including human jokes, errors, and Radiohead albums</p>
-  </div>
-</div>
-
-<!--
-Screenshot clasic. Google autocomplete "zice" că 2+2=5 — pentru că asta apare frecvent în text online. Glume, referințe la Radiohead, greșeli.
-
-Nu e că Google sau un LLM nu "știe" matematică. Prezice ce urmează pe baza a ce a văzut. Iar oamenii au scris 2+2=5 de foarte multe ori, din multe motive.
-
-Morala: datele de antrenament sunt oameni. Glumele lor, greșelile lor, referințele culturale — toate sunt acolo.
 -->
 
 ---
@@ -361,10 +363,12 @@ class: text-center
 ---
 
 <h2>Part 2</h2>
-<h1>Context & Memory</h1>
+<h1>Context is everything</h1>
 
 <!--
 Am stabilit ce e un LLM. Acum: cum "ține minte" lucrurile. Spoiler — nu prea.
+
+Și chiar când ține minte, atenția i se diluează. Două probleme, o singură regulă.
 -->
 
 ---
@@ -412,6 +416,58 @@ Regula: dă-i context din start. Nu presupune că își amintește ceva. Pentru 
 
 ---
 
+## But its memory isn't infinite either
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 0.5rem">
+  <div>
+    <h3>The analogy</h3>
+    <p>Imagine you're a consultant reviewing a contract. But you can only hold <strong>90 pages</strong> in your head at once.</p>
+    <div v-click class="card" style="margin-top: 1rem">
+      <p style="margin: 0">If the contract is 100 pages — by the time you reach the end, you've forgotten the clauses at the beginning.</p>
+    </div>
+    <div v-click class="card" style="margin-top: 0.75rem; border-color: #f5a62355">
+      <p style="margin: 0">Now imagine someone <strong>keeps adding pages mid-review.</strong></p>
+      <p style="margin: 0.5rem 0 0; color: #666; font-size: 0.85rem">That's what happens when you keep the same chat open for days.</p>
+    </div>
+  </div>
+  <div v-click>
+    <h3>The technical reality</h3>
+    <p>It doesn't literally forget. But <strong>attention degrades.</strong></p>
+    <p style="margin-top: 0.75rem">The more you put in, the less it "sees" any single thing.</p>
+    <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem">
+      <div style="display: flex; align-items: center; gap: 1rem">
+        <div style="width: 80px; font-size: 0.8rem; color: #666; text-align: right">short</div>
+        <div style="flex: 1; height: 8px; background: linear-gradient(to right, #5ab05a, #5ab05a); border-radius: 4px"></div>
+        <div style="width: 60px; font-size: 0.8rem; color: #5ab05a">high recall</div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 1rem">
+        <div style="width: 80px; font-size: 0.8rem; color: #666; text-align: right">long</div>
+        <div style="flex: 1; height: 8px; background: linear-gradient(to right, #5ab05a 30%, #f5a623 60%, #e05a5a); border-radius: 4px"></div>
+        <div style="width: 60px; font-size: 0.8rem; color: #e05a5a">noise wins</div>
+      </div>
+    </div>
+    <div class="rule" style="margin-top: 1.5rem">
+      High signal, low noise.<br>Give it exactly what it needs.
+    </div>
+  </div>
+</div>
+
+<!--
+Deci dăm context la fiecare chat nou. Dar atenție — nu putem nici să umplem chat-ul la infinit.
+
+Analogie: ești consultant, revizuiești un contract. Dar poți ține în cap doar 90 de pagini simultan.
+
+Dacă contractul are 100 de pagini — când ajungi la final, ai uitat clauzele de la început.
+
+Acum imaginează-ți că cineva îți tot bagă pagini noi în timp ce citești. Asta se întâmplă când ții același chat deschis zile întregi.
+
+Tehnic: nu uită literalmente. Dar atenția se diluează. Cu cât pui mai mult în context, cu atât "vede" mai slab fiecare piesă individuală.
+
+Regula: high signal, low noise. Dă-i exact ce-i trebuie, nimic în plus.
+-->
+
+---
+
 ## One topic = one chat
 
 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 0.5rem">
@@ -452,109 +508,53 @@ Regula: un subiect = un chat. Schimbi subiectul? Fereastră nouă.
 -->
 
 ---
+
+## Same thing, coding edition
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 0.5rem">
+  <div>
+    <h3>The scenario</h3>
+    <div class="card" style="margin-top: 0.75rem; font-size: 0.9rem">
+      <p style="color: #888; margin: 0">Message 1–15:</p>
+      <p style="color: #aaa; margin: 0.3rem 0">Debugging a Redis cache miss. Deep dive into TTLs, serialisation, eviction policy...</p>
+      <p style="color: #7ec87e; margin: 0.3rem 0">Found it. Fixed.</p>
+      <p style="color: #888; margin: 0.75rem 0 0">Message 16, same window:</p>
+      <p style="color: var(--color-accent); margin: 0.3rem 0">"Now help me refactor this auth middleware."</p>
+    </div>
+  </div>
+  <div v-click>
+    <h3>What just happened</h3>
+    <p>The chat still carries all the Redis context.</p>
+    <p style="margin-top: 0.75rem">The LLM will <strong>subtly</strong> assume Redis is involved in auth too.</p>
+    <div class="card" style="margin-top: 1rem; border-color: #e05a5a55">
+      <p style="margin: 0; font-size: 0.9rem">You'll get caching suggestions for a problem that has nothing to do with caching.</p>
+    </div>
+    <div class="rule" style="margin-top: 1rem">
+      Same lesson. New window. Always.
+    </div>
+  </div>
+</div>
+
+<!--
+Și același lucru se întâmplă în cod — poate chiar mai des.
+
+15 mesaje în care debug-uiați un cache miss la Redis. Ați intrat în TTL-uri, serializare, eviction policy. L-ați găsit, l-ați rezolvat.
+
+Aceeași fereastră, mesajul 16: "acum ajută-mă să refactorizez middleware-ul de auth."
+
+Chat-ul încă are tot context-ul despre Redis. LLM-ul, subtil, o să presupună că Redis e implicat și în auth. O să primiți sugestii de caching pentru o problemă care n-are nicio legătură cu caching-ul.
+
+Exact ca la Roma-Paris. Doar că aici doare mai mult.
+
+Morala e aceeași: fereastră nouă. Întotdeauna.
+-->
+
+---
 layout: center
 class: text-center
 ---
 
 <h2>Part 3</h2>
-<h1>The 100-page book problem</h1>
-
-<!--
-Am văzut că chat-urile "uită" când le închizi. Dar există și o a doua problemă, mai subtilă — ce se întâmplă când un chat devine prea lung.
--->
-
----
-
-## Your memory isn't infinite either
-
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 0.5rem">
-  <div>
-    <h3>The analogy</h3>
-    <p>Imagine you're a consultant reviewing a contract. But you can only hold <strong>90 pages</strong> in your head at once.</p>
-    <div v-click class="card" style="margin-top: 1rem">
-      <p style="margin: 0">If the contract is 100 pages — by the time you reach the end, you've forgotten the clauses at the beginning.</p>
-    </div>
-    <div v-click class="card" style="margin-top: 0.75rem; border-color: #f5a62355">
-      <p style="margin: 0">Now imagine someone <strong>keeps adding pages mid-review.</strong></p>
-      <p style="margin: 0.5rem 0 0; color: #666; font-size: 0.85rem">That's what happens when you keep the same chat open for days.</p>
-    </div>
-  </div>
-  <div v-click>
-    <h3>The technical reality</h3>
-    <p>It doesn't literally forget. But <strong>attention degrades.</strong></p>
-    <p style="margin-top: 0.75rem">The more you put in, the less it "sees" any single thing.</p>
-    <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem">
-      <div style="display: flex; align-items: center; gap: 1rem">
-        <div style="width: 80px; font-size: 0.8rem; color: #666; text-align: right">short</div>
-        <div style="flex: 1; height: 8px; background: linear-gradient(to right, #5ab05a, #5ab05a); border-radius: 4px"></div>
-        <div style="width: 60px; font-size: 0.8rem; color: #5ab05a">high recall</div>
-      </div>
-      <div style="display: flex; align-items: center; gap: 1rem">
-        <div style="width: 80px; font-size: 0.8rem; color: #666; text-align: right">long</div>
-        <div style="flex: 1; height: 8px; background: linear-gradient(to right, #5ab05a 30%, #f5a623 60%, #e05a5a); border-radius: 4px"></div>
-        <div style="width: 60px; font-size: 0.8rem; color: #e05a5a">noise wins</div>
-      </div>
-    </div>
-    <div class="rule" style="margin-top: 1.5rem">
-      High signal, low noise.<br>Give it exactly what it needs.
-    </div>
-  </div>
-</div>
-
-<!--
-Analogie: ești consultant, revizuiești un contract. Dar poți ține în cap doar 90 de pagini simultan.
-
-Dacă contractul are 100 de pagini — când ajungi la final, ai uitat clauzele de la început.
-
-Acum imaginează-ți că cineva îți tot bagă pagini noi în timp ce citești. Asta se întâmplă când ții același chat deschis zile întregi.
-
-Tehnic: nu uită literalmente. Dar atenția se diluează. Cu cât pui mai mult în context, cu atât "vede" mai slab fiecare piesă individuală.
-
-Regula: high signal, low noise. Dă-i exact ce-i trebuie, nimic în plus.
--->
-
----
-
-## So what do you do?
-
-<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem; margin-top: 1rem">
-  <div v-click class="card" style="text-align: center; padding: 1.5rem 1rem">
-    <div style="font-size: 2rem; margin-bottom: 0.75rem">📝</div>
-    <strong>Write it down</strong>
-    <p style="margin-top: 0.5rem; font-size: 0.9rem">Distil what matters from the conversation into a structured file</p>
-  </div>
-  <div v-click class="card" style="text-align: center; padding: 1.5rem 1rem">
-    <div style="font-size: 2rem; margin-bottom: 0.75rem">🔄</div>
-    <strong>Close the chat</strong>
-    <p style="margin-top: 0.5rem; font-size: 0.9rem">The chat is throwaway. The artefact is what you own.</p>
-  </div>
-  <div v-click class="card" style="text-align: center; padding: 1.5rem 1rem">
-    <div style="font-size: 2rem; margin-bottom: 0.75rem">🚀</div>
-    <strong>Start fresh</strong>
-    <p style="margin-top: 0.5rem; font-size: 0.9rem">New session + artefact = full context, zero noise</p>
-  </div>
-</div>
-
-<div v-click class="rule" style="margin-top: 1.5rem; text-align: center">
-  This is the artefact strategy. We'll come back to it.
-</div>
-
-<!--
-Răspunsul, în trei pași:
-
-Unu — scrii lucrurile importante într-un fișier structurat. Distilezi conversația.
-Doi — închizi chat-ul. Chat-ul e de aruncat. Fișierul e ce rămâne.
-Trei — session nou, îi dai fișierul, continui de acolo.
-
-Asta e artefact strategy. Revenim la ea în detaliu mai târziu.
--->
-
----
-layout: center
-class: text-center
----
-
-<h2>Part 4</h2>
 <h1>Tokens & Efficiency</h1>
 
 <!--
@@ -565,21 +565,20 @@ Partea asta e mai tehnică — cum funcționează costul și de ce "mai puțin" 
 
 ## Less is more
 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 0.5rem">
+<div style="display: grid; grid-template-columns: 1fr 1fr; margin-top: 0.5rem">
   <div>
     <h3>What are tokens?</h3>
     <p>The unit of cost and capacity. Roughly <strong>1 token ≈ 1 word.</strong></p>
     <p style="margin-top: 0.75rem">Applies to everything — text, web searches, document parsing, image generation.</p>
 
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 1rem;">
     <div v-click class="card" style="margin-top: 1rem; border-color: #e05a5a55">
       <p style="margin: 0; color: #e08a8a; font-size: 0.9rem"><strong>The anti-pattern</strong></p>
       <p style="margin: 0.5rem 0 0; font-size: 0.9rem">"Read this 200-page supplier spec and tell me if it's ok."</p>
       <p style="margin: 0.5rem 0 0; color: #666; font-size: 0.85rem">Expensive. Slow. Vague answer.</p>
     </div>
-  </div>
   <div v-click>
-    <h3 style="visibility: hidden">spacer</h3>
-    <p style="visibility: hidden">spacer</p>
     <div class="card" style="border-color: #5ab05a55">
       <p style="margin: 0; color: #7ec87e; font-size: 0.9rem"><strong>The pattern</strong></p>
       <p style="margin: 0.5rem 0 0; font-size: 0.9rem">"Using the search tool, find the tolerances section of this spec. List anything that conflicts with our standard and flag the red flags."</p>
@@ -588,6 +587,7 @@ Partea asta e mai tehnică — cum funcționează costul și de ce "mai puțin" 
     <div v-click class="rule" style="margin-top: 1rem">
       Give it the map. Let it read what it needs.
     </div>
+  </div>
   </div>
 </div>
 
@@ -598,6 +598,8 @@ Anti-pattern: "Citește spec-ul ăsta de 200 de pagini de la supplier și zi-mi 
 
 Pattern: "Folosind tool-ul de search, găsește secțiunea de tolerances. Listează ce intră în conflict cu standardul nostru și marchează red flag-urile." Precis, ieftin, răspuns acționabil.
 
+ de ex, poate chiar poti sa ii zici "uite-te la intre liniile 56-80" si e deja mult mai eficient
+
 Ideea: dă-i harta, lasă-l să citească ce-i trebuie. Nu-l pune să înghită tot.
 -->
 
@@ -606,11 +608,15 @@ layout: center
 class: text-center
 ---
 
-<h2>Part 5</h2>
-<h1>The Interview Approach</h1>
+<h2>Part 4</h2>
+<h1>The workflow</h1>
+
+<p style="color: #888; margin-top: 1rem; font-size: 1.1rem">
+  interview → artefact → fresh session
+</p>
 
 <!--
-Următorul shift — poate cel mai important pentru task-uri complexe.
+Acum punem totul cap la cap. Un singur workflow, trei piese. Fiecare sesiune devine mai bună decât cea anterioară.
 -->
 
 ---
@@ -621,30 +627,38 @@ Următorul shift — poate cel mai important pentru task-uri complexe.
   <div class="card" style="border-color: #e05a5a55">
     <p style="color: #e08a8a; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 0.75rem">Without</p>
     <p style="font-style: italic; color: #aaa; margin: 0">"Build me a data pipeline for CAN bus logs."</p>
-    <div v-click style="margin-top: 1rem">
-      <p style="font-size: 0.85rem; color: #666; margin: 0">→ It makes assumptions</p>
-      <p style="font-size: 0.85rem; color: #666; margin: 0.25rem 0">→ Builds something generic</p>
-      <p style="font-size: 0.85rem; color: #666; margin: 0.25rem 0">→ You rework it mid-build</p>
-    </div>
+    <v-click>
+      <div style="margin-top: 1rem">
+        <p style="font-size: 0.85rem; color: #666; margin: 0">→ It makes assumptions</p>
+        <p style="font-size: 0.85rem; color: #666; margin: 0.25rem 0">→ Builds something generic</p>
+        <p style="font-size: 0.85rem; color: #666; margin: 0.25rem 0">→ You rework it mid-build</p>
+      </div>
+    </v-click>
   </div>
   <div class="card" style="border-color: #5ab05a55">
     <p style="color: #7ec87e; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 0.75rem">With</p>
     <p style="font-style: italic; color: #aaa; margin: 0">"I need to build a data pipeline for CAN bus logs. Before we start, ask me everything you need to know."</p>
-    <div v-click style="margin-top: 1rem">
-      <p style="font-size: 0.85rem; color: #666; margin: 0">→ It asks: what format are the logs?</p>
-      <p style="font-size: 0.85rem; color: #666; margin: 0.25rem 0">→ What's the downstream consumer?</p>
-      <p style="font-size: 0.85rem; color: #666; margin: 0.25rem 0">→ Real-time or batch?</p>
-    </div>
+    <v-click>
+      <div style="margin-top: 1rem">
+        <p style="font-size: 0.85rem; color: #666; margin: 0">→ It asks: what format are the logs?</p>
+        <p style="font-size: 0.85rem; color: #666; margin: 0.25rem 0">→ What's the downstream consumer?</p>
+        <p style="font-size: 0.85rem; color: #666; margin: 0.25rem 0">→ Real-time or batch?</p>
+      </div>
+    </v-click>
   </div>
 </div>
 
-<div v-click class="rule" style="margin-top: 1.25rem">
-  That list of questions is what a good new teammate would ask on day one.
-</div>
+<v-click>
+  <div class="rule" style="margin-top: 1.25rem">
+    That list of questions is what a good new teammate would ask on day one.
+  </div>
+</v-click>
 
-<div v-click class="tomorrow">
-  For your next complex task: "Before we begin, ask me everything you need to know."
-</div>
+<v-click>
+  <div class="tomorrow">
+    For your next complex task: "Before we begin, ask me everything you need to know."
+  </div>
+</v-click>
 
 <!--
 Scenariu: "Fă-mi un data pipeline pentru CAN bus logs."
@@ -658,18 +672,6 @@ Cu interview approach: "Am nevoie de un data pipeline pentru CAN bus logs. Înai
 Lista aia de întrebări e exact ce ar întreba un coleg bun în prima zi de muncă. Iar răspunsurile voastre devin specificația.
 
 Al doilea lucru de încercat mâine: pentru următorul task complex — "înainte să începem, întreabă-mă tot ce-ți trebuie."
--->
-
----
-layout: center
-class: text-center
----
-
-<h2>Part 6</h2>
-<h1>Artefact Strategy</h1>
-
-<!--
-Acum punem totul cap la cap. Cum transformi o conversație bună într-un asset pe care-l păstrezi.
 -->
 
 ---
@@ -688,6 +690,9 @@ Acum punem totul cap la cap. Cum transformi o conversație bună într-un asset 
     <h3>The artefact</h3>
     <p>Usually a <strong>markdown file.</strong> Easy for both humans and LLMs to read and write. Compact.</p>
     <p style="margin-top: 0.75rem">Can be an implementation plan, a decision log, a project summary — whatever that session produced.</p>
+    <div class="tomorrow">
+      At the end of your next useful chat: "Summarise everything we decided into a structured markdown file."
+    </div>
   </div>
 </div>
 
@@ -699,104 +704,8 @@ Soluția: distilează părțile importante într-un fișier pe care-l poți da o
 De obicei un fișier markdown. Ușor de citit și scris — pentru oameni și pentru LLM-uri. Compact.
 
 Poate fi un implementation plan, un decision log, un project summary — orice a produs session-ul ăla util.
--->
-
----
-
-## The feedback loop
-
-<div style="display: flex; justify-content: center; margin-top: 1rem">
-  <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; justify-content: center; max-width: 700px">
-    <div v-click class="card" style="text-align: center; padding: 0.75rem 1rem; min-width: 120px">
-      <div style="font-size: 1.3rem">💬</div>
-      <strong style="font-size: 0.85rem">Chat produces<br>something useful</strong>
-    </div>
-    <div v-click style="color: var(--color-accent); font-size: 1.5rem">→</div>
-    <div v-click class="card" style="text-align: center; padding: 0.75rem 1rem; min-width: 120px">
-      <div style="font-size: 1.3rem">📝</div>
-      <strong style="font-size: 0.85rem">Ask it to summarise<br>into markdown</strong>
-    </div>
-    <div v-click style="color: var(--color-accent); font-size: 1.5rem">→</div>
-    <div v-click class="card" style="text-align: center; padding: 0.75rem 1rem; min-width: 120px">
-      <div style="font-size: 1.3rem">✂️</div>
-      <strong style="font-size: 0.85rem">Refine &<br>close the chat</strong>
-    </div>
-    <div v-click style="color: var(--color-accent); font-size: 1.5rem">→</div>
-    <div v-click class="card" style="text-align: center; padding: 0.75rem 1rem; min-width: 120px; border-color: var(--color-accent)">
-      <div style="font-size: 1.3rem">🚀</div>
-      <strong style="font-size: 0.85rem">New session<br>starts aligned</strong>
-    </div>
-  </div>
-</div>
-
-<div v-click class="rule" style="margin-top: 1.5rem; text-align: center">
-  The artefact is the thing you own. The chat is throwaway.
-</div>
-
-<div v-click class="tomorrow">
-  At the end of your next useful chat: "Summarise everything we decided into a structured markdown file."
-</div>
-
-<!--
-Loop-ul concret, în 4 pași:
-
-Unu — chat-ul produce ceva util.
-Doi — îi ceri să sumarizeze totul într-un markdown structurat.
-Trei — rafinezi fișierul și închizi chat-ul.
-Patru — session nou, începi cu fișierul ca context.
-
-Repeți. De fiecare dată fișierul devine mai bun.
 
 Al treilea lucru de încercat mâine: la sfârșitul unui chat util — "sumarizează tot ce am decis într-un fișier markdown structurat."
--->
-
----
-layout: center
-class: text-center
----
-
-<h2>Part 7</h2>
-<h1>Shift to Planning</h1>
-
-<!--
-Shift-ul final — de ce planificarea bate execuția rapidă.
--->
-
----
-
-## Clear plan > fast execution
-
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 0.5rem">
-  <div class="card" style="border-color: #e05a5a55">
-    <p style="color: #e08a8a; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 0.75rem">Without a plan</p>
-    <div style="display: flex; flex-direction: column; gap: 0.4rem">
-      <div v-click style="font-size: 0.9rem; color: #aaa">Vague prompt</div>
-      <div v-click style="font-size: 0.9rem; color: #888">↓ hallucinated architecture</div>
-      <div v-click style="font-size: 0.9rem; color: #777">↓ rework mid-build</div>
-      <div v-click style="font-size: 0.9rem; color: #e08a8a">↓ chaos</div>
-    </div>
-  </div>
-  <div class="card" style="border-color: #5ab05a55">
-    <p style="color: #7ec87e; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 0.75rem">With a plan</p>
-    <div style="display: flex; flex-direction: column; gap: 0.4rem">
-      <div v-click style="font-size: 0.9rem; color: #aaa">Interview approach</div>
-      <div v-click style="font-size: 0.9rem; color: #aaa">↓ artefact created</div>
-      <div v-click style="font-size: 0.9rem; color: #aaa">↓ refined over sessions</div>
-      <div v-click style="font-size: 0.9rem; color: #7ec87e">↓ execute with confidence</div>
-    </div>
-  </div>
-</div>
-
-<div v-click class="rule" style="margin-top: 1.25rem">
-  Changing requirements mid-build is like changing the blueprint while the walls are up.
-</div>
-
-<!--
-Fără plan: prompt vag → arhitectură halucinată → refaci la mijloc → haos.
-
-Cu plan: interview approach → se creează un artefact → rafinat peste mai multe session-uri → execuți cu încredere.
-
-Analogie: să schimbi requirements-urile în timpul build-ului e ca și cum ai schimba planul casei după ce sunt deja zidurile ridicate. Se poate — dar te costă.
 -->
 
 ---
@@ -838,6 +747,64 @@ Rafinezi peste mai multe session-uri fresh — fiecare mai ascuțit decât prece
 Și abia apoi execuți — cu requirements-urile locked, fără surprize.
 
 Ăsta e flow-ul. Nu e rocket science. Dar disciplina de a-l urma face toată diferența.
+
+Analogie: să schimbi requirements-urile în timpul build-ului e ca și cum ai schimba planul casei după ce sunt deja zidurile ridicate. Se poate — dar te costă.
+-->
+
+---
+layout: center
+class: text-center
+---
+
+<h2>Bonus — if there's time</h2>
+<h1>agents.md — a README for your LLM</h1>
+
+<div style="max-width: 720px; margin: 1.5rem auto 0; text-align: left">
+  <div v-click class="card" style="margin-bottom: 0.75rem">
+    <p style="margin: 0"><strong>The problem:</strong> LLMs can read your entire codebase for context — but it's slow, expensive, and inconsistent.</p>
+  </div>
+  <div v-click class="card" style="margin-bottom: 0.75rem">
+    <p style="margin: 0"><strong>The idea:</strong> a file that describes the map of your project — tech used, architectural decisions, "don't do X, we use Y".</p>
+  </div>
+  <div v-click class="card-accent">
+    <p style="margin: 0"><strong>Not</strong> part of the agent. <strong>Not</strong> a system prompt. Part of the <strong>project</strong>. Team-owned. Evolves with the code.</p>
+  </div>
+</div>
+
+<div v-click class="rule" style="margin-top: 1.25rem; text-align: center; max-width: 720px; margin-left: auto; margin-right: auto">
+  Same pattern as the artefact strategy — scaled up to the team.
+</div>
+
+<!--
+O ultimă idee dacă mai avem timp — agents.md.
+
+Problema: LLM-urile pot citi tot codebase-ul ca să înțeleagă proiectul. Dar e scump, e lent, și răspunsurile pot varia.
+
+Soluția: un fișier în proiect care descrie harta — ce tech folosiți, ce decizii de arhitectură ați luat, ce să nu facă. Un README pentru LLM-uri.
+
+Nu e parte din agent, nu e parte din system prompt. E parte din proiect. Team-owned. Evoluează cu codul.
+
+E exact același pattern ca artefact strategy — doar scalat la nivel de echipă.
+-->
+
+---
+layout: center
+class: text-center
+---
+
+<h2>Live</h2>
+<h1>Let's see it in action</h1>
+
+<p style="color: #666; margin-top: 1.5rem; font-size: 1.1rem; max-width: 520px; margin-left: auto; margin-right: auto">
+  A short demo — interview approach + artefact strategy, end to end.
+</p>
+
+<!--
+OK, acum să vă arăt live ce înseamnă interview approach + artefact strategy pe un caz concret. Durează vreo 5 minute.
+
+[DEMO]
+
+După demo revenim scurt cu 3 lucruri concrete pe care să le încercați de mâine.
 -->
 
 ---
