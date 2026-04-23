@@ -16,7 +16,10 @@ css: unocss
 <style>
   :root {
     --color-bg: #0d0d0d;
-    --color-accent: #f5a623;
+    --color-accent: #f5a623;         /* primary — orange */
+    --color-accent-blue: #3B8FD1;    /* Vorba Vine blue (available) */
+    --color-accent-warm: #E85D5D;    /* Vorba Vine coral (available) */
+    --color-accent-yellow: #F2C94C;  /* Vorba Vine yellow (available) */
     --color-accent2: #e8e8e8;
     --color-muted: #666;
     --color-card: #1a1a1a;
@@ -27,6 +30,52 @@ css: unocss
     background: var(--color-bg);
     color: var(--color-accent2);
     font-family: 'Inter', sans-serif;
+    position: relative;
+  }
+
+  /* Corner watermark on every slide */
+  .slidev-layout::before {
+    content: '';
+    position: absolute;
+    bottom: 18px;
+    right: 20px;
+    width: 100px;
+    height: 100px;
+    background-image: url('/logo-transparent.webp');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.2;
+    pointer-events: none;
+    z-index: 1;
+    transform: rotate(-35deg);
+    filter: blur(4px);
+    width: 500px;
+    height: 500px;
+
+  }
+
+  /* Opt-in big faded logo — add `class: logo-bg` to slide frontmatter */
+  .slidev-layout.logo-bg::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 75%;
+    height: 75%;
+    background-image: url('/logo-transparent.webp');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    opacity: 0.08;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .slidev-layout.logo-bg > * {
+    position: relative;
+    z-index: 1;
   }
 
   h1 {
@@ -144,7 +193,7 @@ css: unocss
 
 ---
 layout: center
-class: text-center
+class: text-center logo-bg
 ---
 
 <!-- <div style="margin-bottom: 1rem">
@@ -175,7 +224,7 @@ Ideea e simplă: tool-urile se schimbă săptămânal. Modul în care gândești
 
 <div style="margin-top: 2rem; font-size: 1.6rem; line-height: 2.2">
   <div v-click><s style="color: #666">Ai expert</s></div>
-  <div v-click><s style="color: #666">Vibe engineer</s></div>
+  <div v-click><s style="color: #666">Vibe evangelist</s></div>
   <div v-click><s style="color: #666">+20 billion tokens used</s></div>
   <div v-click style="color: #fff; font-weight: 600">software engineer</div>
 </div>
@@ -213,6 +262,13 @@ Pe scurt: am învățat ceva, vreau să împărtășesc, hai să vorbim.
 Eu cu Gabi ne stim de ceva timp si am lucrat la mai multe proiecte impreuna. Si fara AI si mai nou cu AI :)
 
 Insa, Vorba Vine este un proiect foarte fain unde am avut ocazia sa invat si sa aplic mai multe despre AI decat mi-as fi imaginat.
+
+De la lucruri low level:
+ - cum functioneaza
+ - cum se trainuieste un model
+ - overfitting... etc
+
+La integrari avansate in flowuri de development
 -->
 
 ---
@@ -255,7 +311,7 @@ La final un demo scurt și 3 lucruri concrete pe care le puteți aplica de mâin
 
 ---
 layout: center
-class: text-center
+class: text-center logo-bg
 ---
 
 <h2>Part 1</h2>
@@ -279,11 +335,13 @@ Dacă plecați doar cu asta azi — e deja destul.
 </div>
 
 <!--
-Screenshot clasic. Google autocomplete "zice" că 2+2=5 — pentru că asta apare frecvent în text online. Glume, referințe la Radiohead, greșeli.
+Daca intrebi un copil, stie cat face 2+2. 
 
-Nu e că Google sau un LLM nu "știe" matematică. Prezice ce urmează pe baza a ce a văzut. Iar oamenii au scris 2+2=5 de foarte multe ori, din multe motive.
+Daca intrebi un LLM, stie ca face 4?  
 
-Morala: datele de antrenament sunt oameni. Glumele lor, greșelile lor, referințele culturale — toate sunt acolo.
+NU -> depinde de datele cu care a fost antrenat.
+
+Pentru mine a functionat anologia cu un autocomplete
 -->
 
 ---
@@ -305,7 +363,6 @@ Morala: datele de antrenament sunt oameni. Glumele lor, greșelile lor, referin�
   <div v-click>
     <h3>Why this matters</h3>
     <p>It's <strong>non-deterministic.</strong></p>
-    <p style="margin-top: 0.75rem">Ask the same question in 10 different sessions — you might get 10 different answers.</p>
     <div class="card" style="margin-top: 1rem">
       <p style="margin: 0; font-family: 'Fira Code'; font-size: 0.85rem; color: var(--color-accent)">
         "How many R's in strawberry?"<br>
@@ -321,7 +378,7 @@ Majoritatea oamenilor tratează LLM-ul ca pe un calculator cu limbaj. Pui între
 
 Realitatea: e un autocomplete foarte sofisticat. Prezice cel mai probabil următorul token pe baza a tot ce a văzut în antrenament.
 
-De ce contează? Pentru că e non-determinist. Aceeași întrebare, 10 session-uri diferite — poți primi 10 răspunsuri diferite.
+De ce contează? Pentru că e **non-determinist**. Aceeași întrebare, 10 session-uri diferite — poți primi 10 răspunsuri diferite.
 
 Exemplul clasic: "câte R-uri sunt în strawberry?" Uneori îți zice 2, uneori 3. Nu numără — prezice. Țineți minte ideea asta pentru tot restul prezentării.
 -->
@@ -330,33 +387,28 @@ Exemplul clasic: "câte R-uri sunt în strawberry?" Uneori îți zice 2, uneori 
 
 ## It defaults to the most common answer
 
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 0.5rem">
+<h3>The drift problem</h3>
+<p>Without guidance, it drifts toward its training data's average.</p>
+
+<div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; margin-top: 1rem">
   <div>
-    <h3>The drift problem</h3>
-    <p>Without guidance, it drifts toward its training data's average.</p>
     <v-click>
-      <div class="card" style="margin-top: 1rem; border-color: #f5a62355">
-        <p style="margin: 0; font-size: 0.9rem">Ask it to add rate limiting to your API →</p>
-        <p style="margin: 0.5rem 0 0; color: #aaa; font-size: 0.9rem">It reaches for a token bucket + Redis middleware.</p>
-        <p style="margin: 0.5rem 0 0; color: #666; font-size: 0.85rem">Because that's what 90% of tutorials show.</p>
+      <div style="font-size: 1rem; line-height: 2">
+        <p style="margin: 0">It'll write <strong>Jest</strong> tests in a <strong>Vitest</strong> project.</p>
+        <p style="margin: 0">It'll reach for <strong>axios</strong> when you use native <strong>fetch</strong>.</p>
+        <p style="margin: 0">It'll create <strong>classes</strong> in your <strong>functional</strong> codebase.</p>
       </div>
     </v-click>
     <v-click>
-      <div class="card" style="margin-top: 0.75rem">
-        <p style="margin: 0; font-size: 0.9rem">Your service runs on a single node — no Redis. You need per-user fairness on internal gRPC calls, where HTTP middleware doesn't apply.</p>
-        <p style="margin: 0.5rem 0 0; color: var(--color-accent); font-size: 0.9rem">It's not wrong. It's just generic.</p>
-      </div>
+      <p style="margin-top: 1.25rem; color: var(--color-accent); font-size: 1rem">It's not wrong. It's just generic.</p>
     </v-click>
   </div>
   <v-click>
-    <div>
-      <h3>The key takeaway</h3>
-      <div class="rule">
-        No one-shot strategy on anything complex.
-      </div>
-      <p style="margin-top: 1rem">The simpler the prompt, the more accurate the answer.</p>
-      <p style="margin-top: 0.75rem">More complexity → more ways to get it wrong.</p>
-      <p style="margin-top: 0.75rem; color: #666; font-size: 0.9rem">And your 10th message in a chat? The actual prompt is the sum of all previous messages. Which leads us to...</p>
+    <div class="card" style="border-color: #f5a62355">
+      <p style="margin: 0; font-size: 0.85rem; color: #888">What it "knows":</p>
+      <p style="margin: 0.5rem 0 0; font-family: 'Fira Code'; font-size: 0.9rem">Jest &nbsp;→&nbsp; <span style="color: #fff">847,000</span> repos</p>
+      <p style="margin: 0.25rem 0 0; font-family: 'Fira Code'; font-size: 0.9rem">Vitest &nbsp;→&nbsp; <span style="color: #fff">42,000</span> repos</p>
+      <p style="margin: 0.6rem 0 0; font-size: 0.85rem; color: #666">Guess which one it defaults to.</p>
     </div>
   </v-click>
 </div>
@@ -364,18 +416,45 @@ Exemplul clasic: "câte R-uri sunt în strawberry?" Uneori îți zice 2, uneori 
 <!--
 Pentru că funcționează pe probabilități, LLM-ul trage spre media datelor de antrenament.
 
-Exemplu: îi ceri să pui rate limiting pe un API. O să-ți vină cu token bucket + Redis — pentru că asta apare în 90% din tutoriale.
+Astea sunt ex din web, dar poti imagina ceva din lumea voastra, de genul sa foloseasca `printf` in loc de metoda de logging
 
-Dar serviciul vostru rulează pe un singur nod, fără Redis. Și aveți nevoie de fairness per-user pe apeluri gRPC interne, unde middleware-ul HTTP nici nu se aplică. Soluția lui nu e greșită — e generică. Iar generic, în context-ul vostru specific, înseamnă greșit.
+Nu e greșit — e doar generic. Iar generic, în context-ul vostru specific, înseamnă greșit.
+-->
 
-Concluzia: nu există one-shot pe ceva complex. Cu cât prompt-ul e mai simplu, cu atât răspunsul e mai precis. Cu cât adaugi complexitate, cu atât cresc modurile în care poate da greș.
+---
 
-Și atenție — la al 10-lea mesaj în chat, prompt-ul real e suma tuturor mesajelor anterioare. Ceea ce ne duce frumos la următoarea idee...
+## So what do we do?
+
+<div style="margin-top: 1rem">
+  <div class="rule">
+    No one-shot strategy on anything complex.
+  </div>
+  <v-click>
+    <div class="rule" style="margin-top: 0.75rem">
+      Name your stack. Name your conventions.<br>
+      Don't assume it'll guess right — it'll guess average.
+    </div>
+  </v-click>
+  <v-click>
+    <p style="margin-top: 1.5rem">So give it more. But how much is too much?</p>
+  </v-click>
+</div>
+
+<!--
+Deci ce facem cu asta?
+
+Primul: nu există one-shot pe ceva complex. Nu aștepți să ghicească din prima.
+
+Al doilea — și ăsta e shift-ul real: spune-i stack-ul. Spune-i convențiile. Nu presupune că o să ghicească — pentru că o să ghicească *media*, nu ce vreți voi.
+
+Vrei sa iti repare un bug? Da-i mai mult context despre proiect, ca sa stie unde sa se uite, ce convetnii sa foloseasca...
+
+Deci îi dăm mai mult context. Dar cât e prea mult? Ceea ce ne duce frumos la următoarea idee...
 -->
 
 ---
 layout: center
-class: text-center
+class: text-center logo-bg
 ---
 
 <h2>Part 2</h2>
@@ -567,7 +646,7 @@ Morala e aceeași: fereastră nouă. Întotdeauna.
 
 ---
 layout: center
-class: text-center
+class: text-center logo-bg
 ---
 
 <h2>Part 3</h2>
@@ -621,7 +700,7 @@ Ideea: dă-i harta, lasă-l să citească ce-i trebuie. Nu-l pune să înghită 
 
 ---
 layout: center
-class: text-center
+class: text-center logo-bg
 ---
 
 <h2>Part 4</h2>
@@ -769,7 +848,7 @@ Analogie: să schimbi requirements-urile în timpul build-ului e ca și cum ai s
 
 ---
 layout: center
-class: text-center
+class: text-center logo-bg
 ---
 
 <h2>Bonus — if there's time</h2>
@@ -805,7 +884,7 @@ E exact același pattern ca artefact strategy — doar scalat la nivel de echip�
 
 ---
 layout: center
-class: text-center
+class: text-center logo-bg
 ---
 
 <h2>Live</h2>
@@ -825,7 +904,7 @@ După demo revenim scurt cu 3 lucruri concrete pe care să le încercați de mâ
 
 ---
 layout: center
-class: text-center
+class: text-center logo-bg
 ---
 
 <h2>Quick recap</h2>
@@ -875,7 +954,7 @@ Atât. Trei reguli simple. Impact mare.
 
 ---
 layout: center
-class: text-center
+class: text-center logo-bg
 ---
 
 <div style="margin-bottom: 1.5rem">
