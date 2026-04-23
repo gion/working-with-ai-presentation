@@ -198,6 +198,22 @@ Nu vreau să vă arăt tool-uri. Ele se schimbă de la o zi la alta. Vreau să �
 
 Pe scurt: am învățat ceva, vreau să împărtășesc, hai să vorbim.
 -->
+---
+
+## vorbavine.ai
+
+<img src="/logo-transparent.webp" alt="logo vorba vine" style="max-width: 140px;">
+<div style="display: flex; justify-content: center; margin-top: 0.5rem" v-click>
+  <div style="max-width: 600px; text-align: center">
+    <img src="/vorba-vine-screenshot.png" style="border-radius: 12px; width: 100%; box-shadow: 0 0 40px #0006" />
+  </div>
+</div>
+
+<!--
+Eu cu Gabi ne stim de ceva timp si am lucrat la mai multe proiecte impreuna. Si fara AI si mai nou cu AI :)
+
+Insa, Vorba Vine este un proiect foarte fain unde am avut ocazia sa invat si sa aplic mai multe despre AI decat mi-as fi imaginat.
+-->
 
 ---
 
